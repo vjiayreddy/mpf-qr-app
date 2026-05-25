@@ -1,19 +1,28 @@
 'use client';
 
 import { useState } from 'react';
-import { Layers, Zap } from 'lucide-react';
+import { Layers, Zap, LogOut } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { ScannerOverlay } from '@/components/scanner/ScannerOverlay';
 import { ScanResultCard } from '@/components/scanner/ScanResultCard';
 import { mockScannedProduct } from '@/lib/mock-data';
 import { Badge } from '@/components/ui/badge';
+import { AuthGuard } from '@/components/layout/AuthGuard';
+import { clearAuthenticated } from '@/lib/auth';
 
 export default function ScanPage() {
+  const router = useRouter();
   const [isScanning, setIsScanning] = useState(true);
   const [batchMode, setBatchMode] = useState(false);
   const [showResult, setShowResult] = useState(false);
   const [scanCount, setScanCount] = useState(0);
   const [cameraReady, setCameraReady] = useState(false);
+
+  function handleLogout() {
+    clearAuthenticated();
+    router.replace('/login');
+  }
 
   function handleMockScan() {
     if (showResult || !cameraReady) return;
@@ -37,6 +46,7 @@ export default function ScanPage() {
   }
 
   return (
+    <AuthGuard>
     <div className="flex h-[100dvh] flex-col bg-black">
       {/* Top bar — overlays on camera, always dark */}
       <div className="relative z-10 flex items-center justify-between px-4 py-3 safe-top bg-gradient-to-b from-black/70 to-transparent">
@@ -65,6 +75,15 @@ export default function ScanPage() {
 
           <button className="rounded-full bg-white/10 p-2 text-white/80 hover:bg-white/20 backdrop-blur-sm transition-colors">
             <Zap size={18} />
+          </button>
+
+          {/* Logout */}
+          <button
+            onClick={handleLogout}
+            aria-label="Sign out"
+            className="rounded-full bg-white/10 p-2 text-white/80 hover:bg-red-500/30 hover:text-red-300 backdrop-blur-sm transition-colors"
+          >
+            <LogOut size={16} />
           </button>
         </div>
       </div>
@@ -98,5 +117,6 @@ export default function ScanPage() {
         </div>
       )}
     </div>
+    </AuthGuard>
   );
 }

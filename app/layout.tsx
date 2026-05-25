@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, DM_Mono } from 'next/font/google';
 import './globals.css';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { Toaster } from '@/components/ui/sonner';
+import { InstallPrompt } from '@/components/pwa/InstallPrompt';
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -24,8 +25,11 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
-    statusBarStyle: 'default',
+    statusBarStyle: 'black-translucent', // edge-to-edge on iOS notch/island devices
     title: 'Scanner',
+  },
+  icons: {
+    apple: '/icons/apple-touch-icon.png',
   },
 };
 
@@ -34,7 +38,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: '#ffffff',
+  themeColor: '#09090b',  // matches manifest background — dark chrome on Android
+  viewportFit: 'cover',   // edge-to-edge on iOS notch/dynamic-island devices
 };
 
 export default function RootLayout({
@@ -45,6 +50,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-background text-foreground antialiased">
         <main className="pb-20">{children}</main>
         <BottomNav />
+        <InstallPrompt />
         <Toaster
           position="top-center"
           toastOptions={{

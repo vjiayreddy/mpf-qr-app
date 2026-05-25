@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { ScanLine, AlertCircle } from 'lucide-react';
 import { PinPad } from '@/components/auth/PinPad';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { setAuthenticated } from '@/lib/auth';
 
 const LOCK_AFTER = 5;
 const LOCK_DURATION_MS = 30 * 1000;
@@ -30,7 +31,8 @@ export default function LoginPage() {
     setErrorMsg('');
 
     if (val.length === 6) {
-      // Mock: any 6-digit PIN succeeds
+      // Mock: any 6-digit PIN succeeds — Phase 2 will verify against hashed PIN
+      setAuthenticated();
       setTimeout(() => {
         router.push('/scan');
       }, 150);

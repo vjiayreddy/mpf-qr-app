@@ -2,7 +2,7 @@
 
 import { MockProduct } from '@/lib/mock-data';
 import { Button } from '@/components/ui/button';
-import { QrCode, Package, CheckCircle2, X } from 'lucide-react';
+import { QrCode, Package, Ruler, Palette, CheckCircle2, X } from 'lucide-react';
 
 interface ScanResultCardProps {
   product: MockProduct;
@@ -31,9 +31,23 @@ export function ScanResultCard({ product, onSave, onDiscard }: ScanResultCardPro
 
       {/* Details */}
       <div className="rounded-xl bg-secondary p-4 space-y-3">
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Package size={14} />
-          <span className="text-foreground font-medium">{product.description}</span>
+        <div className="flex items-center gap-2">
+          <Package size={14} className="text-muted-foreground shrink-0" />
+          <span className="text-sm text-foreground font-medium">{product.description}</span>
+        </div>
+        <div className="flex items-center justify-between border-t border-border pt-3">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Ruler size={14} className="shrink-0" />
+            <span>Size</span>
+          </div>
+          <span className="font-semibold text-sm">{product.size}</span>
+        </div>
+        <div className="flex items-center justify-between border-t border-border pt-3">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Palette size={14} className="shrink-0" />
+            <span>Color</span>
+          </div>
+          <span className="font-semibold text-sm">{product.color}</span>
         </div>
         <div className="flex items-center justify-between border-t border-border pt-3">
           <span className="text-sm text-muted-foreground">Quantity</span>

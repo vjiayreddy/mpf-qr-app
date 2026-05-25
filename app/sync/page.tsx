@@ -5,6 +5,8 @@ import { CheckCircle2, XCircle, Clock } from 'lucide-react';
 import { mockProducts, mockSyncLog, formatRelativeTime } from '@/lib/mock-data';
 import { SyncPanel } from '@/components/sync/SyncPanel';
 import { Separator } from '@/components/ui/separator';
+import { TopBar } from '@/components/layout/TopBar';
+import { AuthGuard } from '@/components/layout/AuthGuard';
 
 export default function SyncPage() {
   const [isOnline, setIsOnline] = useState(true);
@@ -25,12 +27,29 @@ export default function SyncPage() {
   const errorCount = mockProducts.filter((p) => p.status === 'error').length;
 
   return (
+    <AuthGuard>
     <div className="flex flex-col min-h-screen bg-background">
-      {/* Header */}
-      <div className="px-4 pt-4 pb-3 border-b border-border">
-        <h1 className="text-xl font-bold">Sync</h1>
-        <p className="text-sm text-muted-foreground mt-0.5">Upload scanned items to the server</p>
-      </div>
+      {/* Top app bar */}
+      <TopBar
+        title="Sync"
+        subtitle="Upload scanned items to the server"
+        right={
+          <span
+            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+              isOnline
+                ? 'bg-primary/10 text-primary'
+                : 'bg-destructive/10 text-destructive'
+            }`}
+          >
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                isOnline ? 'bg-primary animate-pulse' : 'bg-destructive'
+              }`}
+            />
+            {isOnline ? 'Online' : 'Offline'}
+          </span>
+        }
+      />
 
       <div className="flex-1 px-4 py-4 space-y-6">
         {/* Main sync panel */}
@@ -96,5 +115,6 @@ export default function SyncPage() {
         </button>
       </div>
     </div>
+    </AuthGuard>
   );
 }

@@ -35,14 +35,18 @@ export function ProductCard({ product }: ProductCardProps) {
 
       {/* Content */}
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2">
-          <p className="font-semibold text-sm truncate">{product.name}</p>
+        <p className="font-semibold text-sm truncate">{product.name}</p>
+        <div className="flex items-center gap-1.5 mt-1 flex-wrap">
+          <span className="rounded-md bg-secondary border border-border px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+            {product.size}
+          </span>
+          <span className="rounded-md bg-secondary border border-border px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+            {product.color}
+          </span>
+          <span className="text-border text-[10px]">·</span>
+          <span className="text-[10px] text-muted-foreground">{formatRelativeTime(product.scannedAt)}</span>
         </div>
-        <div className="flex items-center gap-2 mt-0.5">
-          <span className="font-mono text-xs text-muted-foreground">{product.code}</span>
-          <span className="text-border">·</span>
-          <span className="text-xs text-muted-foreground">{formatRelativeTime(product.scannedAt)}</span>
-        </div>
+        <span className="font-mono text-[10px] text-muted-foreground/60 mt-0.5 block">{product.code}</span>
       </div>
 
       {/* Status + arrow */}

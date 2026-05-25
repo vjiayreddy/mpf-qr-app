@@ -5,6 +5,8 @@ import { Search, PackageOpen } from 'lucide-react';
 import { mockProducts, MockProduct, ProductStatus } from '@/lib/mock-data';
 import { FilterBar } from '@/components/inventory/FilterBar';
 import { ProductCard } from '@/components/inventory/ProductCard';
+import { TopBar } from '@/components/layout/TopBar';
+import { AuthGuard } from '@/components/layout/AuthGuard';
 
 type FilterValue = 'all' | ProductStatus;
 
@@ -29,14 +31,21 @@ export default function InventoryPage() {
   });
 
   return (
+    <AuthGuard>
     <div className="flex flex-col min-h-screen bg-background">
-      {/* Header */}
-      <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm px-4 pt-4 pb-3 border-b border-border space-y-3">
-        <div className="flex items-center justify-between">
-          <h1 className="text-xl font-bold">Inventory</h1>
-          <span className="text-sm text-muted-foreground">{filtered.length} items</span>
-        </div>
+      {/* Top app bar */}
+      <TopBar
+        title="Inventory"
+        subtitle="Scanned items"
+        right={
+          <span className="text-xs font-semibold text-muted-foreground tabular-nums">
+            {filtered.length} items
+          </span>
+        }
+      />
 
+      {/* Sticky search + filter — sits below the sticky TopBar (~72px tall) */}
+      <div className="sticky top-[72px] z-10 bg-background/95 backdrop-blur-sm px-4 pt-3 pb-3 border-b border-border space-y-3">
         {/* Search */}
         <div className="relative">
           <Search
@@ -85,5 +94,6 @@ export default function InventoryPage() {
         )}
       </div>
     </div>
+    </AuthGuard>
   );
 }
